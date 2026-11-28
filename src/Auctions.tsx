@@ -76,50 +76,63 @@ const Auctions: React.FC = () => {
 
   return (
     <div className="card">
-      <h2>Auctions</h2>
+      <div className="page-header">
+        <div>
+          <p className="eyebrow">Marketplace</p>
+          <h1>Auctions</h1>
+        </div>
+        <span className="count-badge">{auctions.length} {auctions.length === 1 ? 'lot' : 'lots'}</span>
+      </div>
 
-      {/* Auctions Table */}
-      <table className="auction-table" >
-        <thead>
-          <tr>
-            <th>Auction ID</th>
-            <th>Item Name</th>
-            <th>Reserve</th>
-            <th>Description</th>
-            <th>Auction Status</th>
-            <th>Winning User ID</th>
-          </tr>
-        </thead>
-        <tbody>
-          {auctions.map(a => (
-            <tr key={a.auctionId}>
-              <td>
-                <input
-                  type="radio"
-                  name="selectedAuction"
-                  value={a.auctionId}
-                  checked={selectedId === a.auctionId}
-                  onChange={() => setSelectedId(a.auctionId)}
-                />
-                {a.auctionId}
-              </td>
-              <td>{a.itemName}</td>
-              <td>{a.reserve}</td>
-              <td>{a.description}</td>
-              <td>{a.auctionStatus}</td>
-              <td>{a.winningUserId ?? 'N/A'}</td>
+      <div className="table-wrap">
+        <table className="auction-table">
+          <thead>
+            <tr>
+              <th>Auction</th>
+              <th>Item</th>
+              <th>Reserve</th>
+              <th>Description</th>
+              <th>Status</th>
+              <th>Winner</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {auctions.length === 0 ? (
+              <tr><td colSpan={6} className="empty-state">No auctions found</td></tr>
+            ) : auctions.map(a => (
+              <tr key={a.auctionId} className={selectedId === a.auctionId ? 'selected-row' : ''}>
+                <td>
+                  <label className="auction-select">
+                    <input
+                      type="radio"
+                      name="selectedAuction"
+                      value={a.auctionId}
+                      checked={selectedId === a.auctionId}
+                      onChange={() => setSelectedId(a.auctionId)}
+                    />
+                    <span className="id-chip">{a.auctionId}</span>
+                  </label>
+                </td>
+                <td className="item-name">{a.itemName}</td>
+                <td className="currency">${Number(a.reserve).toFixed(2)}</td>
+                <td>{a.description}</td>
+                <td><span className={`status status-${a.auctionStatus}`}>{a.auctionStatus}</span></td>
+                <td>{a.winningUserId ?? '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
-      {/* Buttons */}
-      <button 
-        onClick={() => navigate(`/bidding/${selectedId}`)} 
-        disabled={isGoToBiddingDisabled}
-      >
-        Go to Bidding
-      </button>
+      <div className="table-actions">
+        <button
+          className="primary-button"
+          onClick={() => navigate(`/bidding/${selectedId}`)}
+          disabled={isGoToBiddingDisabled}
+        >
+          Go to bidding
+        </button>
+      </div>
       {/* <button 
         onClick={toggleAuctionStatus} 
         disabled={isToggleAuctionStatusDisabled}
@@ -127,14 +140,31 @@ const Auctions: React.FC = () => {
         {auctions.find(a => a.auctionId === selectedId)?.status === 'open' ? 'Close Auction' : 'Open Auction'}
       </button> */}
 
-      {/* Create Auction Form */}
-      <h3>Create Auction</h3>
-      <input name="auctionId" placeholder="Auction ID" value={form.auctionId || ''} onChange={handleChange} />
-      <input name="itemName" placeholder="Item Name" value={form.itemName || ''} onChange={handleChange} />
-      <input name="reserve" placeholder="Reserve" type="number" value={form.reserve || ''} onChange={handleChange} />
-      <input name="description" placeholder="Description" value={form.description || ''} onChange={handleChange} />
-
-      <button onClick={createAuction}>Create Auction</button>
+      <section className="form-section">
+        <div className="section-heading">
+          <h2>Create Auction</h2>
+          <p>Publish a new lot to the marketplace.</p>
+        </div>
+        <div className="form-grid auction-form">
+          <label>
+            <span>Auction ID</span>
+            <input name="auctionId" placeholder="e.g. A001" value={form.auctionId || ''} onChange={handleChange} />
+          </label>
+          <label>
+            <span>Item name</span>
+            <input name="itemName" placeholder="e.g. Vintage watch" value={form.itemName || ''} onChange={handleChange} />
+          </label>
+          <label>
+            <span>Reserve price</span>
+            <input name="reserve" placeholder="0.00" type="number" value={form.reserve || ''} onChange={handleChange} />
+          </label>
+          <label>
+            <span>Description</span>
+            <input name="description" placeholder="Brief item details" value={form.description || ''} onChange={handleChange} />
+          </label>
+          <button className="primary-button" onClick={createAuction}>Create auction</button>
+        </div>
+      </section>
     </div>
   );
 };

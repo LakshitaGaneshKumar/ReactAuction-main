@@ -57,54 +57,62 @@ const Users: React.FC = () => {
 
   return (
     <div className="card">
-      <h2>User List</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>User ID</th>
-            <th>Name</th>
-            <th>Account Balance</th>
-          </tr>
-        </thead>
-        <tbody>
-          {users.length === 0 ? (
+      <div className="page-header">
+        <div>
+          <p className="eyebrow">Account directory</p>
+          <h1>Users</h1>
+        </div>
+        <span className="count-badge">{users.length} {users.length === 1 ? 'user' : 'users'}</span>
+      </div>
+
+      <div className="table-wrap">
+        <table>
+          <thead>
             <tr>
-              <td colSpan={3}>No users found</td>
+              <th>User ID</th>
+              <th>Name</th>
+              <th>Account Balance</th>
             </tr>
-          ) : (
-            users.map(user => (
-              <tr key={user.userId}>
-                <td>{user.userId}</td>
-                <td>{user.name}</td>
-                <td>${Number(user.acctBalance).toFixed(2)}</td>
+          </thead>
+          <tbody>
+            {users.length === 0 ? (
+              <tr>
+                <td colSpan={3} className="empty-state">No users found</td>
               </tr>
-            ))
-          )}
-        </tbody>
-      </table>
-      {/* <button onClick={fetchUsers}>Refresh</button> */}
-      
-      <h3>Create User</h3>
-      <input
-        name="userId"
-        placeholder="User ID"
-        value={form.userId}
-        onChange={handleChange}
-      />
-      <input
-        name="name"
-        placeholder="Name"
-        value={form.name}
-        onChange={handleChange}
-      />
-      <input
-        name="acctBalance"
-        placeholder="Balance"
-        type="number"
-        value={form.acctBalance}
-        onChange={handleChange}
-      />
-      <button onClick={handleCreate}>Create</button>
+            ) : (
+              users.map(user => (
+                <tr key={user.userId}>
+                  <td><span className="id-chip">{user.userId}</span></td>
+                  <td>{user.name}</td>
+                  <td className="currency">${Number(user.acctBalance).toFixed(2)}</td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+
+      <section className="form-section">
+        <div className="section-heading">
+          <h2>Create User</h2>
+          <p>Add a bidder to the account directory.</p>
+        </div>
+        <div className="form-grid">
+          <label>
+            <span>User ID</span>
+            <input name="userId" placeholder="e.g. 111" value={form.userId} onChange={handleChange} />
+          </label>
+          <label>
+            <span>Name</span>
+            <input name="name" placeholder="e.g. Bob Barker" value={form.name} onChange={handleChange} />
+          </label>
+          <label>
+            <span>Starting balance</span>
+            <input name="acctBalance" placeholder="0.00" type="number" value={form.acctBalance} onChange={handleChange} />
+          </label>
+          <button className="primary-button" onClick={handleCreate}>Create user</button>
+        </div>
+      </section>
     </div>
   );
 };
